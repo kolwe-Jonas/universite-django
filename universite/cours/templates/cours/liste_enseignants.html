@@ -1,0 +1,19 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Liste des Enseignants</title> 
+</head> 
+<body> 
+<h1>Liste des Enseignant</h1> 
+<a href="{% url 'ajouter_enseignants' %}">Ajouter un Enseignant</a>
+<ul> 
+{% for e in enseignant %} 
+<li> 
+Nom: {{ e.Nom }} - specialite: {{ e.specialite }}
+<a href="{% url 'modifier_enseignants' e.id %}">Modifier</a> 
+<a href="{% url 'supprimer_enseignants' e.id %}">Supprimer</a> 
+</li> 
+{% endfor %} 
+</ul> 
+</body> 
+</html> 
